@@ -33,9 +33,13 @@ export default function App() {
           </div>
 
           <div className="relative z-10 my-12">
-            <div className="mb-7 flex h-20 w-20 items-center justify-center rounded-3xl border border-white/30 bg-white/10 text-5xl backdrop-blur">
-              ↗
-            </div>
+            <div className="mb-7 flex h-20 w-20 items-center justify-center overflow-hidden rounded-3xl border border-white/30 bg-white/10 backdrop-blur">
+  <img
+    src="/logo-nurix.jpg"
+    alt="Logo NURIX"
+    className="h-full w-full object-contain"
+  />
+</div>
 
             <p className="mb-4 text-sm font-semibold tracking-[0.25em] text-teal-100">
               BUILD. UPLOAD. DEPLOY.
