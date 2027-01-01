@@ -1,111 +1,121 @@
+
 import { useState } from "react";
 
 export default function App() {
   const [file, setFile] = useState<File | null>(null);
 
   return (
-    <main className="min-h-screen bg-[#07111f] text-white">
-      <nav className="flex items-center justify-between px-6 py-5 md:px-16">
-        <h1 className="text-2xl font-bold tracking-wider">
-          NURIX<span className="text-cyan-400">.</span>
-        </h1>
+    <main className="min-h-screen bg-[#eaf2f0] p-4 text-slate-900 md:p-8">
+      <div className="mx-auto flex min-h-[calc(100vh-64px)] max-w-6xl flex-col overflow-hidden rounded-[28px] bg-white shadow-2xl md:grid md:grid-cols-2">
 
-        <div className="hidden gap-8 text-sm text-gray-300 md:flex">
-          <a href="#features">Features</a>
-          <a href="#how">How it works</a>
-          <a href="#start">Get started</a>
-        </div>
-      </nav>
+        {/* LEFT PANEL */}
+        <section className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#063d3b] via-[#087d75] to-[#10b9a7] p-7 text-white md:p-10">
 
-      <section className="px-6 pb-20 pt-20 text-center md:px-16">
-        <p className="mb-5 text-sm font-semibold tracking-[0.3em] text-cyan-400">
-          BUILD. UPLOAD. DEPLOY.
-        </p>
-
-        <h2 className="mx-auto max-w-4xl text-4xl font-bold leading-tight md:text-7xl">
-          Your website,
-          <span className="text-cyan-400"> ready for the world.</span>
-        </h2>
-
-        <p className="mx-auto mt-6 max-w-xl text-gray-400">
-          Upload your website project and prepare it for deployment
-          through one simple platform.
-        </p>
-
-        <a
-          href="#start"
-          className="mt-9 inline-block rounded-xl bg-cyan-400 px-8 py-3 font-bold text-[#07111f] transition hover:bg-cyan-300"
-        >
-          Get Started
-        </a>
-      </section>
-
-      <section id="start" className="mx-auto max-w-3xl px-6 pb-20">
-        <div className="rounded-3xl border border-cyan-900 bg-[#101e30] p-7 text-center md:p-12">
-          <div className="mb-5 text-5xl">⇧</div>
-
-          <h3 className="text-2xl font-bold">Upload your website</h3>
-
-          <p className="mt-3 text-sm text-gray-400">
-            Select a ZIP file containing your website files.
-          </p>
-
-          <label className="mt-8 inline-block cursor-pointer rounded-xl bg-cyan-400 px-7 py-3 font-bold text-[#07111f] hover:bg-cyan-300">
-            Choose ZIP file
-            <input
-              type="file"
-              accept=".zip,application/zip"
-              className="hidden"
-              onChange={(event) =>
-                setFile(event.target.files?.[0] ?? null)
-              }
-            />
-          </label>
-
-          {file && (
-            <p className="mt-5 break-all text-sm text-cyan-300">
-              Selected: {file.name}
+          <div className="relative z-10">
+            <h1 className="text-3xl font-extrabold tracking-tight">
+              NURIX<span className="text-[#a7fff0]">.</span>
+            </h1>
+            <p className="mt-2 text-xs tracking-[0.25em] text-teal-100">
+              DEPLOY WEBSITE PLATFORM
             </p>
-          )}
+          </div>
 
-          <p className="mt-5 text-xs text-gray-500">
-            Deployment service is not connected yet.
-          </p>
-        </div>
-      </section>
-
-      <section id="features" className="px-6 py-16 md:px-16">
-        <h3 className="text-center text-3xl font-bold">Platform Features</h3>
-
-        <div className="mx-auto mt-10 grid max-w-5xl gap-5 md:grid-cols-3">
-          {[
-            ["ZIP Upload", "Prepare your website from a ZIP archive."],
-            ["Project Management", "Keep your website projects organized."],
-            ["Deployment Overview", "A central place for deployment information."],
-          ].map(([title, description]) => (
-            <div
-              key={title}
-              className="rounded-2xl border border-slate-700 bg-[#101e30] p-7"
-            >
-              <h4 className="text-lg font-bold text-cyan-400">{title}</h4>
-              <p className="mt-3 text-sm leading-6 text-gray-400">
-                {description}
-              </p>
+          <div className="relative z-10 my-12">
+            <div className="mb-7 flex h-20 w-20 items-center justify-center rounded-3xl border border-white/30 bg-white/10 text-5xl backdrop-blur">
+              ↗
             </div>
-          ))}
-        </div>
-      </section>
 
-      <section id="how" className="px-6 py-16 text-center">
-        <h3 className="text-3xl font-bold">How It Works</h3>
-        <p className="mt-5 text-gray-400">
-          01. Prepare your website → 02. Upload ZIP → 03. Publish
-        </p>
-      </section>
+            <p className="mb-4 text-sm font-semibold tracking-[0.25em] text-teal-100">
+              BUILD. UPLOAD. DEPLOY.
+            </p>
 
-      <footer className="border-t border-slate-800 px-6 py-8 text-center text-sm text-gray-500">
-        © 2027 NURIX DEPLOY WEBSITE. All rights reserved.
-      </footer>
+            <h2 className="max-w-lg text-4xl font-bold leading-tight md:text-5xl">
+              Your website,
+              <span className="text-[#a7fff0]"> everywhere.</span>
+            </h2>
+
+            <p className="mt-5 max-w-md leading-7 text-teal-50/80">
+              A simple place to prepare and publish your website projects.
+              Bring your ideas to the world with NURIX.
+            </p>
+          </div>
+
+          <div className="relative z-10 text-xs text-teal-100/70">
+            © 2027 NURIX DEPLOY WEBSITE
+          </div>
+
+          <div className="pointer-events-none absolute -bottom-24 -right-20 h-72 w-72 rounded-full border-[35px] border-white/10" />
+          <div className="pointer-events-none absolute right-10 top-32 h-32 w-32 rounded-full bg-white/10 blur-3xl" />
+        </section>
+
+        {/* RIGHT PANEL */}
+        <section className="flex flex-col justify-center bg-white p-7 md:p-10 lg:p-14">
+
+          <div className="mb-9">
+            <p className="text-sm font-semibold tracking-widest text-[#079b8e]">
+              GET STARTED
+            </p>
+
+            <h2 className="mt-3 text-3xl font-bold text-slate-800">
+              Deploy your website
+            </h2>
+
+            <p className="mt-3 leading-7 text-slate-500">
+              Upload your website project in ZIP format and get ready to
+              publish it.
+            </p>
+          </div>
+
+          <div className="rounded-3xl border-2 border-dashed border-teal-200 bg-[#f5fbf9] p-6 text-center">
+
+            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#d9f5ef] text-4xl text-[#078f82]">
+              ↑
+            </div>
+
+            <h3 className="text-lg font-bold text-slate-800">
+              Upload your ZIP file
+            </h3>
+
+            <p className="mt-2 text-sm text-slate-500">
+              Select a ZIP archive containing your website.
+            </p>
+
+            <label className="mt-6 inline-block cursor-pointer rounded-xl bg-[#079b8e] px-7 py-3 font-semibold text-white transition hover:bg-[#067e74]">
+              Choose ZIP file
+              <input
+                type="file"
+                accept=".zip,application/zip"
+                className="hidden"
+                onChange={(event) =>
+                  setFile(event.target.files?.[0] ?? null)
+                }
+              />
+            </label>
+
+            {file && (
+              <div className="mt-5 break-all rounded-xl bg-white p-3 text-sm text-[#078f82]">
+                Selected: {file.name}
+              </div>
+            )}
+
+          </div>
+
+          <div className="mt-7 rounded-xl bg-[#f1f8f6] p-4">
+            <p className="text-sm font-semibold text-slate-700">
+              Deployment information
+            </p>
+            <p className="mt-2 text-xs leading-5 text-slate-500">
+              ZIP selection is available. The deployment service will be
+              connected in a later development stage.
+            </p>
+          </div>
+
+          <p className="mt-8 text-center text-xs text-slate-400">
+            Simple deployment starts with NURIX.
+          </p>
+
+        </section>
+      </div>
     </main>
   );
 }
