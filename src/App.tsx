@@ -9,8 +9,20 @@ export default function App() {
       <div className="mx-auto flex min-h-[calc(100vh-64px)] max-w-6xl flex-col overflow-hidden rounded-[28px] bg-white shadow-2xl md:grid md:grid-cols-2">
 
         {/* LEFT PANEL */}
-        <section className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#063d3b] via-[#087d75] to-[#10b9a7] p-7 text-white md:p-10">
+        <section className="relative flex flex-col justify-between overflow-hidden bg-[#063d3b] p-7 text-white md:p-10">
 
+  {/* WATERFALL VIDEO BACKGROUND */}
+  <video
+    className="absolute inset-0 z-0 h-full w-full object-cover"
+    src="/waterfall.mp4"
+    autoPlay
+    muted
+    loop
+    playsInline
+  />
+
+  {/* DARK OVERLAY */}
+  <div className="absolute inset-0 z-0 bg-[#003b3b]/50" />
           <div className="relative z-10">
             <h1 className="text-3xl font-extrabold tracking-tight">
               NURIX<span className="text-[#a7fff0]">.</span>
