@@ -1,11 +1,12 @@
+
 @import "tailwindcss";
 
 :root {
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  color: #ffffff;
-  background: #07111f;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  background: #eaf2f0;
+  color: #172b3a;
 }
 
 * {
@@ -30,4 +31,9 @@ input {
 
 a {
   text-decoration: none;
+}
+
+::selection {
+  background: #079b8e;
+  color: white;
 }
