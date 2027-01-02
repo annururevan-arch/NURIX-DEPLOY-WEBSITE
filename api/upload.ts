@@ -18,7 +18,7 @@ export default async function handler(req: any, res: any) {
 
   try {
     const response = await fetch(
-      "https://api.vercel.com/v2/user",
+      "https://api.vercel.com/v9/projects?limit=1",
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -29,13 +29,17 @@ export default async function handler(req: any, res: any) {
     if (!response.ok) {
       return res.status(502).json({
         success: false,
-        message: "Koneksi ke Vercel API gagal",
+        message: "Vercel API menolak permintaan",
+        vercelStatus: response.status,
       });
     }
 
+    const data = await response.json();
+
     return res.status(200).json({
       success: true,
-      message: "NURIX berhasil terhubung ke Vercel API",
+      message: "NURIX berhasil terhubung ke Vercel Team",
+      projectCount: data.projects?.length ?? 0,
     });
   } catch {
     return res.status(500).json({
