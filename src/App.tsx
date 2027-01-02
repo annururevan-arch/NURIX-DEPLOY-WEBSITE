@@ -1,10 +1,13 @@
-
 import { useRef, useState } from "react";
+
+type DeployMode = "global" | "private";
 
 export default function App() {
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState("");
   const [dragging, setDragging] = useState(false);
+  const [deployMode, setDeployMode] = useState<DeployMode>("global");
+
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleFile = (selected: File | undefined) => {
@@ -37,8 +40,12 @@ export default function App() {
           <video
             className="absolute inset-0 z-0 h-full w-full object-cover"
             src="/waterfall.mp4"
-            autoPlay muted loop playsInline
+            autoPlay
+            muted
+            loop
+            playsInline
           />
+
           <div className="absolute inset-0 z-0 bg-[#003b3b]/50" />
 
           <div className="relative z-10">
@@ -81,18 +88,90 @@ export default function App() {
 
         {/* RIGHT PANEL */}
         <section className="flex flex-col justify-center bg-white p-7 md:p-10 lg:p-14">
-          <div className="mb-9">
+          <div className="mb-8">
             <p className="text-sm font-semibold tracking-widest text-[#079b8e]">
               GET STARTED
             </p>
+
             <h2 className="mt-3 text-3xl font-bold text-slate-800">
               Deploy your website
             </h2>
+
             <p className="mt-3 leading-7 text-slate-500">
-              Upload a ZIP project or a single HTML file.
+              Choose your deployment access and upload your website.
             </p>
           </div>
 
+          {/* DEPLOYMENT MODE */}
+          <div className="mb-7">
+            <h3 className="mb-3 text-sm font-bold text-slate-700">
+              Choose deployment type
+            </h3>
+
+            <div className="grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                onClick={() => setDeployMode("global")}
+                className={`rounded-2xl border-2 p-4 text-left transition ${
+                  deployMode === "global"
+                    ? "border-[#079b8e] bg-[#eafaf6]"
+                    : "border-slate-200 bg-white hover:border-teal-200"
+                }`}
+              >
+                <div className="text-2xl">🌐</div>
+                <p className="mt-2 font-bold text-slate-800">
+                  Deploy Global
+                </p>
+                <p className="mt-1 text-xs leading-5 text-slate-500">
+                  Public website
+                </p>
+                <span
+                  className={`mt-3 inline-block rounded-full px-2 py-1 text-[10px] font-bold ${
+                    deployMode === "global"
+                      ? "bg-[#079b8e] text-white"
+                      : "bg-slate-100 text-slate-500"
+                  }`}
+                >
+                  {deployMode === "global" ? "SELECTED" : "PUBLIC"}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setDeployMode("private")}
+                className={`rounded-2xl border-2 p-4 text-left transition ${
+                  deployMode === "private"
+                    ? "border-[#079b8e] bg-[#eafaf6]"
+                    : "border-slate-200 bg-white hover:border-teal-200"
+                }`}
+              >
+                <div className="text-2xl">🔒</div>
+                <p className="mt-2 font-bold text-slate-800">
+                  Deploy Private
+                </p>
+                <p className="mt-1 text-xs leading-5 text-slate-500">
+                  Restricted access
+                </p>
+                <span
+                  className={`mt-3 inline-block rounded-full px-2 py-1 text-[10px] font-bold ${
+                    deployMode === "private"
+                      ? "bg-[#079b8e] text-white"
+                      : "bg-slate-100 text-slate-500"
+                  }`}
+                >
+                  {deployMode === "private" ? "SELECTED" : "PRIVATE"}
+                </span>
+              </button>
+            </div>
+
+            <p className="mt-3 text-xs leading-5 text-slate-400">
+              {deployMode === "global"
+                ? "Your website will be intended for public access."
+                : "Your website will require access protection before it can be published privately."}
+            </p>
+          </div>
+
+          {/* UPLOAD AREA */}
           <div
             onDragOver={(event) => {
               event.preventDefault();
@@ -117,6 +196,7 @@ export default function App() {
             <h3 className="text-lg font-bold text-slate-800">
               Upload your website
             </h3>
+
             <p className="mt-2 text-sm text-slate-500">
               Drag and drop your file here or browse.
             </p>
@@ -135,7 +215,9 @@ export default function App() {
               type="file"
               accept=".zip,.html,application/zip,text/html"
               className="hidden"
-              onChange={(event) => handleFile(event.target.files?.[0])}
+              onChange={(event) =>
+                handleFile(event.target.files?.[0])
+              }
             />
 
             <button
@@ -165,8 +247,13 @@ export default function App() {
               Deployment information
             </p>
             <p className="mt-2 text-xs leading-5 text-slate-500">
-              File selection and basic validation are available.
-              Deployment service will be connected later.
+              Selected mode:{" "}
+              <strong>
+                {deployMode === "global" ? "Global / Public" : "Private"}
+              </strong>
+              <br />
+              File selection is available. Deployment and private access
+              protection will be connected in the next development stage.
             </p>
           </div>
 
