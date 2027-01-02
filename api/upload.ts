@@ -27,11 +27,16 @@ export default async function handler(req: any, res: any) {
     );
 
     if (!response.ok) {
-      return res.status(502).json({
-        success: false,
-        message: "Vercel API menolak permintaan",
-        vercelStatus: response.status,
-      });
+  const errorData = await response.json().catch(() => ({}));
+
+  return res.status(502).json({
+    success: false,
+    message: "Vercel API menolak permintaan",
+    vercelStatus: response.status,
+    vercelErrorCode: errorData.error?.code ?? "unknown",
+    vercelErrorMessage:
+      errorData.error?.message ?? "Tidak ada detail error",
+  });
     }
 
     const data = await response.json();
