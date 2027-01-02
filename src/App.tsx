@@ -1,8 +1,32 @@
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 export default function App() {
   const [file, setFile] = useState<File | null>(null);
+  const [error, setError] = useState("");
+  const [dragging, setDragging] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const handleFile = (selected: File | undefined) => {
+    if (!selected) return;
+
+    const validExtension = /\.(zip|html)$/i.test(selected.name);
+
+    if (!validExtension) {
+      setError("Only ZIP and HTML files are supported.");
+      setFile(null);
+      return;
+    }
+
+    if (selected.size > 25 * 1024 * 1024) {
+      setError("File size must not exceed 25 MB.");
+      setFile(null);
+      return;
+    }
+
+    setError("");
+    setFile(selected);
+  };
 
   return (
     <main className="min-h-screen bg-[#eaf2f0] p-4 text-slate-900 md:p-8">
@@ -10,19 +34,13 @@ export default function App() {
 
         {/* LEFT PANEL */}
         <section className="relative flex flex-col justify-between overflow-hidden bg-[#063d3b] p-7 text-white md:p-10">
+          <video
+            className="absolute inset-0 z-0 h-full w-full object-cover"
+            src="/waterfall.mp4"
+            autoPlay muted loop playsInline
+          />
+          <div className="absolute inset-0 z-0 bg-[#003b3b]/50" />
 
-  {/* WATERFALL VIDEO BACKGROUND */}
-  <video
-    className="absolute inset-0 z-0 h-full w-full object-cover"
-    src="/waterfall.mp4"
-    autoPlay
-    muted
-    loop
-    playsInline
-  />
-
-  {/* DARK OVERLAY */}
-  <div className="absolute inset-0 z-0 bg-[#003b3b]/50" />
           <div className="relative z-10">
             <h1 className="text-3xl font-extrabold tracking-tight">
               NURIX<span className="text-[#a7fff0]">.</span>
@@ -34,12 +52,12 @@ export default function App() {
 
           <div className="relative z-10 my-12">
             <div className="mb-7 flex h-20 w-20 items-center justify-center overflow-hidden rounded-3xl border border-white/30 bg-white/10 backdrop-blur">
-  <img
-    src="/logo-nurix.png"
-    alt="Logo NURIX"
-    className="h-full w-full object-contain"
-  />
-</div>
+              <img
+                src="/logo-nurix.png"
+                alt="Logo NURIX"
+                className="h-full w-full object-contain"
+              />
+            </div>
 
             <p className="mb-4 text-sm font-semibold tracking-[0.25em] text-teal-100">
               BUILD. UPLOAD. DEPLOY.
@@ -59,61 +77,87 @@ export default function App() {
           <div className="relative z-10 text-xs text-teal-100/70">
             © 2027 NURIX DEPLOY WEBSITE
           </div>
-
-          <div className="pointer-events-none absolute -bottom-24 -right-20 h-72 w-72 rounded-full border-[35px] border-white/10" />
-          <div className="pointer-events-none absolute right-10 top-32 h-32 w-32 rounded-full bg-white/10 blur-3xl" />
         </section>
 
         {/* RIGHT PANEL */}
         <section className="flex flex-col justify-center bg-white p-7 md:p-10 lg:p-14">
-
           <div className="mb-9">
             <p className="text-sm font-semibold tracking-widest text-[#079b8e]">
               GET STARTED
             </p>
-
             <h2 className="mt-3 text-3xl font-bold text-slate-800">
               Deploy your website
             </h2>
-
             <p className="mt-3 leading-7 text-slate-500">
-              Upload your website project in ZIP format and get ready to
-              publish it.
+              Upload a ZIP project or a single HTML file.
             </p>
           </div>
 
-          <div className="rounded-3xl border-2 border-dashed border-teal-200 bg-[#f5fbf9] p-6 text-center">
-
+          <div
+            onDragOver={(event) => {
+              event.preventDefault();
+              setDragging(true);
+            }}
+            onDragLeave={() => setDragging(false)}
+            onDrop={(event) => {
+              event.preventDefault();
+              setDragging(false);
+              handleFile(event.dataTransfer.files[0]);
+            }}
+            className={`rounded-3xl border-2 border-dashed p-6 text-center transition ${
+              dragging
+                ? "border-[#079b8e] bg-[#e2f8f2]"
+                : "border-teal-200 bg-[#f5fbf9]"
+            }`}
+          >
             <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#d9f5ef] text-4xl text-[#078f82]">
               ↑
             </div>
 
             <h3 className="text-lg font-bold text-slate-800">
-              Upload your ZIP file
+              Upload your website
             </h3>
-
             <p className="mt-2 text-sm text-slate-500">
-              Select a ZIP archive containing your website.
+              Drag and drop your file here or browse.
             </p>
 
-            <label className="mt-6 inline-block cursor-pointer rounded-xl bg-[#079b8e] px-7 py-3 font-semibold text-white transition hover:bg-[#067e74]">
-              Choose ZIP file
-              <input
-                type="file"
-                accept=".zip,application/zip"
-                className="hidden"
-                onChange={(event) =>
-                  setFile(event.target.files?.[0] ?? null)
-                }
-              />
-            </label>
+            <div className="mt-5 flex justify-center gap-3 text-xs font-semibold">
+              <span className="rounded-lg bg-white px-4 py-2 text-[#078f82]">
+                ZIP
+              </span>
+              <span className="rounded-lg bg-white px-4 py-2 text-[#078f82]">
+                HTML
+              </span>
+            </div>
+
+            <input
+              ref={inputRef}
+              type="file"
+              accept=".zip,.html,application/zip,text/html"
+              className="hidden"
+              onChange={(event) => handleFile(event.target.files?.[0])}
+            />
+
+            <button
+              type="button"
+              onClick={() => inputRef.current?.click()}
+              className="mt-6 rounded-xl bg-[#079b8e] px-7 py-3 font-semibold text-white transition hover:bg-[#067e74]"
+            >
+              Choose File
+            </button>
 
             {file && (
               <div className="mt-5 break-all rounded-xl bg-white p-3 text-sm text-[#078f82]">
                 Selected: {file.name}
+                <p className="mt-1 text-xs text-slate-400">
+                  {(file.size / 1024 / 1024).toFixed(2)} MB
+                </p>
               </div>
             )}
 
+            {error && (
+              <p className="mt-4 text-sm text-red-600">{error}</p>
+            )}
           </div>
 
           <div className="mt-7 rounded-xl bg-[#f1f8f6] p-4">
@@ -121,15 +165,14 @@ export default function App() {
               Deployment information
             </p>
             <p className="mt-2 text-xs leading-5 text-slate-500">
-              ZIP selection is available. The deployment service will be
-              connected in a later development stage.
+              File selection and basic validation are available.
+              Deployment service will be connected later.
             </p>
           </div>
 
           <p className="mt-8 text-center text-xs text-slate-400">
             Simple deployment starts with NURIX.
           </p>
-
         </section>
       </div>
     </main>
