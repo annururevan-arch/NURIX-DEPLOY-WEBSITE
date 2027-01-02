@@ -109,6 +109,7 @@ export default function App() {
             </h3>
 
             <div className="grid grid-cols-2 gap-3">
+              {/* GLOBAL */}
               <button
                 type="button"
                 onClick={() => setDeployMode("global")}
@@ -118,13 +119,16 @@ export default function App() {
                     : "border-slate-200 bg-white hover:border-teal-200"
                 }`}
               >
-                <div className="h-2" />/div>
+                <div className="h-2" />
+
                 <p className="mt-2 font-bold text-slate-800">
                   Deploy Global
                 </p>
+
                 <p className="mt-1 text-xs leading-5 text-slate-500">
                   Public website
                 </p>
+
                 <span
                   className={`mt-3 inline-block rounded-full px-2 py-1 text-[10px] font-bold ${
                     deployMode === "global"
@@ -136,6 +140,7 @@ export default function App() {
                 </span>
               </button>
 
+              {/* PRIVATE */}
               <button
                 type="button"
                 onClick={() => setDeployMode("private")}
@@ -145,13 +150,16 @@ export default function App() {
                     : "border-slate-200 bg-white hover:border-teal-200"
                 }`}
               >
-                <div className="h-2" />/div>
+                <div className="h-2" />
+
                 <p className="mt-2 font-bold text-slate-800">
                   Deploy Private
                 </p>
+
                 <p className="mt-1 text-xs leading-5 text-slate-500">
                   Restricted access
                 </p>
+
                 <span
                   className={`mt-3 inline-block rounded-full px-2 py-1 text-[10px] font-bold ${
                     deployMode === "private"
@@ -205,6 +213,7 @@ export default function App() {
               <span className="rounded-lg bg-white px-4 py-2 text-[#078f82]">
                 ZIP
               </span>
+
               <span className="rounded-lg bg-white px-4 py-2 text-[#078f82]">
                 HTML
               </span>
@@ -231,6 +240,7 @@ export default function App() {
             {file && (
               <div className="mt-5 break-all rounded-xl bg-white p-3 text-sm text-[#078f82]">
                 Selected: {file.name}
+
                 <p className="mt-1 text-xs text-slate-400">
                   {(file.size / 1024 / 1024).toFixed(2)} MB
                 </p>
@@ -238,20 +248,28 @@ export default function App() {
             )}
 
             {error && (
-              <p className="mt-4 text-sm text-red-600">{error}</p>
+              <p className="mt-4 text-sm text-red-600">
+                {error}
+              </p>
             )}
           </div>
 
+          {/* DEPLOYMENT INFORMATION */}
           <div className="mt-7 rounded-xl bg-[#f1f8f6] p-4">
             <p className="text-sm font-semibold text-slate-700">
               Deployment information
             </p>
+
             <p className="mt-2 text-xs leading-5 text-slate-500">
               Selected mode:{" "}
               <strong>
-                {deployMode === "global" ? "Global / Public" : "Private"}
+                {deployMode === "global"
+                  ? "Global / Public"
+                  : "Private"}
               </strong>
+
               <br />
+
               File selection is available. Deployment and private access
               protection will be connected in the next development stage.
             </p>
