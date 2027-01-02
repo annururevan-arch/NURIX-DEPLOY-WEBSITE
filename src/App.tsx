@@ -118,7 +118,7 @@ export default function App() {
                     : "border-slate-200 bg-white hover:border-teal-200"
                 }`}
               >
-                <div className="text-2xl">🌐</div>
+                <div className="h-2" />/div>
                 <p className="mt-2 font-bold text-slate-800">
                   Deploy Global
                 </p>
@@ -145,7 +145,7 @@ export default function App() {
                     : "border-slate-200 bg-white hover:border-teal-200"
                 }`}
               >
-                <div className="text-2xl">🔒</div>
+                <div className="h-2" />/div>
                 <p className="mt-2 font-bold text-slate-800">
                   Deploy Private
                 </p>
